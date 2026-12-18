@@ -1,77 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Secret Santa 2026</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d32"><title>Family Secret Santa 2026</title>
 <style>
-:root{--red:#a32635;--green:#176b4b;--gold:#d5a64b;--ink:#222820;--muted:#68716b;--paper:#fffdf8}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8eee4,#edf5ee);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-main{max-width:780px;margin:22px auto;padding:15px}.hero{background:linear-gradient(130deg,#8e1f2b,#176b4b);color:white;padding:26px 20px;border-radius:22px;text-align:center}.hero .e{font-size:40px}.hero h1{margin:5px 0;font-size:clamp(27px,6vw,39px)}.hero p{margin:0;color:#f8e9d9}
-.card{background:var(--paper);border:1px solid #e9e1d4;border-radius:17px;padding:19px;margin-top:15px;box-shadow:0 5px 20px #293a2910}
-h2{font-size:19px;margin:0 0 11px}.hint,.small{color:var(--muted);font-size:13px;line-height:1.5}label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
-textarea,input{width:100%;border:1px solid #d8d4ca;border-radius:10px;padding:11px;font:inherit;background:white;color:var(--ink)}textarea{min-height:120px;resize:vertical}
-button,.wa{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.primary{background:var(--green);color:white}.secondary{background:#f1e8d9;color:#573c24}.red{background:var(--red);color:white}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1}
-.result{padding:12px;border:1px solid #e7dfd1;border-radius:12px;margin:9px 0;background:white}.result strong{display:block}.pill{display:inline-block;background:#e8f2eb;color:#176b4b;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:700}
-.notice{background:#fff4db;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;line-height:1.5}.hidden{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+:root{--red:#a32635;--green:#176b4b;--ink:#202820;--muted:#68716b;--paper:#fffdf8}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#fff8e9,#f4eee5 55%,#eaf2eb);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);display:flex;justify-content:center}main{width:min(100%,620px);padding:22px 16px 36px}.hero{background:linear-gradient(135deg,#8e1f2b,#173d32);color:#fff;padding:30px 20px;border-radius:24px;text-align:center;box-shadow:0 12px 32px #173d3226}.hero .emoji{font-size:44px}.hero h1{font-size:clamp(27px,6vw,38px);margin:7px 0}.hero p{margin:0;color:#f6e9dc}.card{background:var(--paper);border:1px solid #e9e1d4;border-radius:20px;padding:22px;margin-top:17px;box-shadow:0 8px 25px #293a2910}h2{font-size:20px;margin:0 0 9px}.hint{font-size:14px;line-height:1.55;color:var(--muted)}label{display:block;font-size:14px;font-weight:700;margin:17px 0 7px}input,select{width:100%;border:1px solid #d8d4ca;border-radius:12px;padding:14px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus{outline:3px solid #176b4b22;border-color:var(--green)}button{width:100%;border:0;border-radius:13px;padding:15px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--green);color:#fff;margin-top:20px}button:disabled{opacity:.6;cursor:wait}.status{margin-top:15px;padding:12px;border-radius:12px;font-size:14px;line-height:1.5;background:#f1f4ef;color:#3d5143}.status.error{background:#fff0ef;color:#8c2630}.result{display:none;margin-top:18px;padding:22px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#173d32,#176b4b);color:white}.person{font-size:clamp(30px,8vw,42px);font-weight:900;color:#ffe2a0;margin:10px 0}.privacy{font-size:12px;color:var(--muted);text-align:center;margin:17px 5px 0;line-height:1.5}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 </style></head><body><main>
-<header class="hero"><div class="e">🎅🎁</div><h1>Family Secret Santa 2026</h1><p>A little surprise, a lot of family happiness!</p></header>
-
-<section id="reveal" class="card hidden"><span class="pill">Private Santa reveal</span><h2 style="margin-top:12px">🎄 Enter your 4-digit PIN</h2>
-<p class="hint">Your organiser should send your PIN separately from your reveal link.</p><label for="pin">Your PIN</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="4-digit PIN">
-<div class="row"><button class="primary" onclick="unlock()">Reveal my person</button></div><div id="revealResult" class="hidden"><h2 style="margin-top:18px">You are gifting…</h2><div id="recipient" style="font-size:30px;font-weight:850;color:var(--red)"></div><p id="wish" class="hint"></p><p class="hint">Keep it secret. Happy gifting! 🎁</p></div><p id="pinError" class="small"></p>
-</section>
-
-<section id="setup" class="card"><h2>1. Set up your family draw</h2>
-<p class="hint">Enter one person per line. Format: <b>Name | Gift wishes (optional)</b></p>
-<textarea id="people" placeholder="Sam | Coffee mug, books&#10;Priya | Plants, chocolates&#10;Aarav | Board games"></textarea>
-<label for="exclusions">Pairings that must NOT be matched (optional)</label>
-<textarea id="exclusions" style="min-height:75px" placeholder="Sam, Priya&#10;Aarav, Neha"></textarea>
-<p class="small">Enter one excluded pair per line. Each pair must match the participant names exactly.</p>
-<label for="budget">Gift budget (optional)</label><input id="budget" placeholder="e.g. ₹500–₹1,000">
-<label for="date">Gift exchange date (optional)</label><input id="date" type="date">
-<label for="host">Hosted game URL</label><input id="host" placeholder="https://yourname.github.io/family-secret-santa/">
-<p class="small">Paste the public URL after hosting this HTML file. Leave blank only while testing on this device.</p>
-<div class="notice"><b>Privacy:</b> This version encrypts each assignment and protects its reveal with a 4-digit PIN. Send the private link and PIN separately. This is still a static prototype: the organiser's device creates and can view the full draw. Do not post links or PINs in the family group.</div>
-<div class="row"><button class="primary" onclick="makeDraw()">🎲 Generate secret draw</button><button class="secondary" onclick="clearAll()">Reset</button></div>
-</section>
-
-<section id="results" class="card hidden"><h2>2. Send private invitations</h2><p class="hint">For each person, send the reveal link and PIN separately. The WhatsApp button prepares the link message; copy the PIN and send it in a separate private message.</p><div id="pairs"></div>
-<div class="row"><button class="red" onclick="document.getElementById('results').classList.add('hidden')">Hide full draw</button><button class="secondary" onclick="copyDraw()">Copy full draw (organiser only)</button></div></section>
-
-<section class="card"><h2>How to share with your family</h2><ol class="hint" style="padding-left:20px;line-height:1.8"><li>Host this file online using GitHub Pages or another static website host.</li><li>Copy the hosted URL into the Hosted game URL field.</li><li>Enter names, optional wishes, exclusions, budget and date.</li><li>Generate the draw, then send each person their private reveal link.</li><li>Send their 4-digit PIN in a separate private message.</li><li>Post only the general invitation in your family WhatsApp group.</li></ol>
-<div class="notice"><b>Limitations:</b> This version does not use a central database or verify a participant's identity. The PIN is a convenience layer, not high-security authentication. A new draw creates new links and PINs; do not regenerate after sending invitations.</div></section>
-<footer>Made for family fun · Secret Santa 2026 🎄</footer></main>
+<header class="hero"><div class="emoji">🎅🎁</div><h1>Family Secret Santa 2026</h1><p>A little surprise, a lot of family happiness!</p></header>
+<section class="card"><h2>🎄 Find out whom you're Secret Santa for!</h2><p class="hint">Choose your name, enter your personal 6-digit PIN, then submit to reveal the person you will be gifting.</p>
+<label for="name">Your name</label><select id="name"><option value="">Select your name</option><option>Samarth</option><option>Reema</option><option>Nirvi</option><option>Aadhya</option><option>Ripal</option><option>Astha</option><option>Prutha</option><option>Kruti</option><option>Kevin</option><option>Pratik</option><option>Jeeyan</option><option>Nrutik</option></select>
+<label for="pin">Your 6-digit PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter your 6-digit PIN">
+<button id="submit" type="button">🎁 Submit 🎁</button><div id="status" class="status" role="status" aria-live="polite">Your assignment is private. Keep the name you reveal a secret!</div>
+<div id="result" class="result" aria-live="polite"><div style="font-size:34px">🎅✨</div><div style="font-size:17px">You are the Secret Santa for...</div><div id="recipient" class="person"></div><div>It's your turn to surprise this person with a special gift! 🎁</div><div style="font-size:12px;margin-top:12px;color:#f4e8d5">Keep your assignment secret. Happy gifting!</div></div></section>
+<p class="privacy">Each family member must use their own name and PIN. The website only requests that participant's assignment from the secure game service.</p><footer>Made for family fun · Secret Santa 2026 🎄</footer></main>
 <script>
-let pairs=[];
-const enc=s=>new TextEncoder().encode(s),dec=b=>new TextDecoder().decode(b);
-function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function un64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-async function keyFor(pin,salt){const base=await crypto.subtle.importKey('raw',enc(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function seal(obj,pin){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFor(pin,salt),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc(JSON.stringify(obj)));return b64(new Uint8Array([...salt,...iv,...new Uint8Array(cipher)]))}
-async function openSeal(token,pin){const all=un64(token),salt=all.slice(0,16),iv=all.slice(16,28),cipher=all.slice(28),key=await keyFor(pin,salt),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);return JSON.parse(dec(plain))}
-function parsePeople(){return document.getElementById('people').value.split('\n').map(s=>s.trim()).filter(Boolean).map(line=>{let a=line.split('|');return {name:a[0].trim(),wish:(a.slice(1).join('|').trim())}})}
-function allowed(pairs,excluded){return pairs.every(p=>!excluded.some(e=>(e[0]===p.giver&&e[1]===p.recipient)||(e[1]===p.giver&&e[0]===p.recipient)))}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-async function makeDraw(){
- const people=parsePeople(),names=people.map(p=>p.name);
- if(names.length<3){alert('Please add at least 3 participants.');return}
- if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){alert('Participant names must be unique.');return}
- const ex=document.getElementById('exclusions').value.split('\n').map(x=>x.split(',').map(y=>y.trim())).filter(x=>x.length===2&&x[0]&&x[1]);
- for(const pair of ex)if(!names.includes(pair[0])||!names.includes(pair[1])){alert('Exclusion pair not found: '+pair.join(', '));return}
- let valid=null;
- for(let tries=0;tries<30000;tries++){let r=shuffle([...names]);let candidate=names.map((g,i)=>({giver:g,recipient:r[i]}));if(candidate.every(p=>p.giver!==p.recipient)&&allowed(candidate,ex)){valid=candidate;break}}
- if(!valid){alert('Could not find a valid draw with these exclusions. Remove some restrictions and try again.');return}
- pairs=valid.map(p=>({...p,wish:(people.find(x=>x.name===p.recipient)||{}).wish||''}));
- await render();document.getElementById('results').classList.remove('hidden');
-}
-function baseUrl(){let u=document.getElementById('host').value.trim();if(u)return u.split('#')[0];return location.href.split('#')[0]}
-async function render(){const box=document.getElementById('pairs');box.innerHTML='';const budget=document.getElementById('budget').value.trim(),date=document.getElementById('date').value;
- for(const p of pairs){const pin=String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0');const token=await seal({giver:p.giver,recipient:p.recipient,wish:p.wish,budget,date},pin);const url=baseUrl()+'#reveal='+encodeURIComponent(token);
- const el=document.createElement('div');el.className='result';const title=document.createElement('strong');title.textContent=p.giver+' → '+p.recipient;const code=document.createElement('div');code.className='small';code.textContent='Private PIN: '+pin+' (send separately)';const link=document.createElement('a');link.className='wa';link.style.marginTop='8px';link.style.background='#dff3e5';link.style.color='#145b36';link.target='_blank';link.rel='noopener';link.href='https://wa.me/?text='+encodeURIComponent('Hi '+p.giver+'! 🎅 Your Secret Santa reveal is ready. Open your private link: '+url+' Please ask me for your PIN separately. Keep it secret!');link.textContent='Send reveal link on WhatsApp';
- const cp=document.createElement('button');cp.className='secondary';cp.style.marginTop='8px';cp.textContent='Copy PIN';cp.onclick=()=>navigator.clipboard.writeText(pin).then(()=>alert('PIN copied. Send it separately to '+p.giver+'.'));el.append(title,code,link,document.createTextNode(' '),cp);box.append(el)}
-}
-async function unlock(){const token=new URLSearchParams(location.hash.slice(1)).get('reveal');const pin=document.getElementById('pin').value.trim();try{if(!/^\d{4}$/.test(pin))throw Error();const p=await openSeal(token,pin);document.getElementById('recipient').textContent=p.recipient;document.getElementById('wish').textContent=(p.wish?'Their gift wishes: '+p.wish+' · ':'')+(p.budget?'Budget: '+p.budget+' · ':'')+(p.date?'Exchange date: '+p.date:'');document.getElementById('revealResult').classList.remove('hidden');document.getElementById('pinError').textContent=''}catch(e){document.getElementById('pinError').textContent='That PIN is incorrect, or the reveal link is invalid.'}}
-function copyDraw(){navigator.clipboard.writeText(pairs.map(p=>p.giver+' → '+p.recipient).join('\n')).then(()=>alert('Full draw copied. Keep it private.'))}
-function clearAll(){if(confirm('Clear names and draw?')){pairs=[];['people','exclusions','budget','date','host'].forEach(id=>document.getElementById(id).value='');document.getElementById('results').classList.add('hidden')}}
-(function(){const token=new URLSearchParams(location.hash.slice(1)).get('reveal');if(token){document.getElementById('reveal').classList.remove('hidden');document.getElementById('setup').classList.add('hidden');document.getElementById('results').classList.add('hidden')}})();
+const FUNCTION_URL="https://mmvwirazoyojqprzusrd.supabase.co/functions/v1/santa-api";
+const GAME_ID="ecf286df-1544-4bc2-95a1-d8c426d8d048";
+// Add your project's PUBLIC publishable/anon key here. Never use a service-role or secret key in this file.
+const SUPABASE_PUBLIC_KEY="PASTE_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
+const $=id=>document.getElementById(id);
+function showStatus(message,error=false){$('status').textContent=message;$('status').className=error?'status error':'status'}
+async function submitReveal(){const name=$('name').value.trim(),pin=$('pin').value.trim();$('result').style.display='none';if(!name){showStatus('Please select your name.',true);return}if(!/^\d{6}$/.test(pin)){showStatus('Please enter your 6-digit PIN.',true);return}if(SUPABASE_PUBLIC_KEY==='PASTE_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE'){showStatus('The organiser still needs to add the Supabase public key before the game can be used.',true);return}const button=$('submit');button.disabled=true;button.textContent='🎁 Checking your assignment…';showStatus('Checking your details securely…');try{const response=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY},body:JSON.stringify({action:'reveal',game_id:GAME_ID,name,pin})});const data=await response.json().catch(()=>({error:'The server returned an unreadable response.'}));if(!response.ok||!data.success)throw new Error(data.error||`Request failed (${response.status}).`);$('recipient').textContent=data.recipient;$('result').style.display='block';showStatus('Your assignment has been revealed. Keep it secret! 🎄');$('pin').value=''}catch(error){showStatus(error.message||'Unable to retrieve your assignment. Please try again.',true)}finally{button.disabled=false;button.textContent='🎁 Submit 🎁'}}
+$('submit').addEventListener('click',submitReveal);$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')submitReveal()});$('pin').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
 </script></body></html>
