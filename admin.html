@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa 2026 – Organiser Dashboard</title>
+  <style>
+    :root { color-scheme: light; --red:#b42332; --green:#16834a; --ink:#242424; --muted:#6b7280; --line:#e5e7eb; --paper:#fff; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; padding:28px 16px; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:linear-gradient(135deg,#fff7ed,#fef2f2 55%,#ecfdf5); }
+    main { width:min(760px,100%); margin:0 auto; }
+    header { text-align:center; margin-bottom:22px; }
+    h1 { margin:0 0 6px; font-size:clamp(1.6rem,4vw,2.2rem); }
+    header p { margin:0; color:var(--muted); }
+    .panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 8px 28px #0000000a; margin-bottom:16px; }
+    label { display:block; font-weight:650; margin:0 0 8px; }
+    input { width:100%; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font:inherit; margin-bottom:12px; }
+    button { border:0; border-radius:10px; padding:12px 16px; font:inherit; font-weight:700; cursor:pointer; background:var(--red); color:white; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .secondary { background:#166534; }
+    .note,.status { color:var(--muted); font-size:.92rem; }
+    .status { margin:12px 0 0; min-height:1.3em; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+    .stat { background:#fafafa; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .stat strong { display:block; font-size:1.8rem; line-height:1.2; }
+    .stat span { color:var(--muted); font-size:.85rem; }
+    .bar { height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:12px 0 4px; }
+    .bar > div { height:100%; width:0; background:var(--green); transition:width .2s; }
+    .lists { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    h2 { font-size:1.1rem; margin:0 0 12px; }
+    ul { list-style:none; padding:0; margin:0; }
+    li { padding:10px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    li:first-child { border-top:0; }
+    .name { font-weight:650; }
+    .time { color:var(--muted); font-size:.78rem; text-align:right; }
+    .hidden { display:none; }
+    .error { color:#b42332; }
+    @media (max-width:560px) { .stats { grid-template-columns:1fr 1fr; } .stats .stat:first-child { grid-column:1/-1; } .lists { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🎅 Secret Santa 2026</h1>
+    <p>Private organiser participation dashboard</p>
+  </header>
+
+  <section class="panel" aria-labelledby="login-title">
+    <h2 id="login-title">Organiser access</h2>
+    <label for="adminKey">Organiser admin key</label>
+    <input id="adminKey" type="password" autocomplete="off" placeholder="Enter your SANTA_ADMIN_KEY">
+    <button id="loadBtn" type="button">Load participation status</button>
+    <p class="note">Your admin key is sent directly to the Secret Santa API for this request. It is not saved in this page or in browser storage.</p>
+    <p id="message" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="report" class="panel hidden" aria-label="Participation report">
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>Total participants</span></div>
+      <div class="stat"><strong id="completedCount">0</strong><span>Completed</span></div>
+      <div class="stat"><strong id="pendingCount">0</strong><span>Pending</span></div>
+    </div>
+    <div><strong id="percentage">0% completed</strong><div class="bar"><div id="progress"></div></div></div>
+    <p class="note" id="updatedAt"></p>
+    <div class="lists" style="margin-top:18px">
+      <section>
+        <h2>✅ Completed</h2>
+        <ul id="completedList"></ul>
+      </section>
+      <section>
+        <h2>⏳ Pending</h2>
+        <ul id="pendingList"></ul>
+      </section>
+    </div>
+    <button id="refreshBtn" class="secondary" type="button" style="margin-top:18px">↻ Refresh status</button>
+  </section>
+</main>
+<script>
+  // Public project settings only. Never put SANTA_ADMIN_KEY or a service-role/secret key here.
+  const API_URL = "https://mmvwirazoyojqprzusrd.supabase.co/functions/v1/santa-api";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5YcYA_14zq_rkGvoZLPeRA_0IxYwxZB";
+  const GAME_ID = "ecf286df-1544-4bc2-95a1-d8c426d8d048";
+
+  const $ = (id) => document.getElementById(id);
+  const message = (text, isError = false) => {
+    $("message").textContent = text;
+    $("message").className = "status" + (isError ? " error" : "");
+  };
+  const formatTime = (value) => {
+    if (!value) return "";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+  };
+  function addListItem(list, name, time) {
+    const li = document.createElement("li");
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "name";
+    nameSpan.textContent = name;
+    li.appendChild(nameSpan);
+    if (time) {
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "time";
+      timeSpan.textContent = formatTime(time);
+      li.appendChild(timeSpan);
+    }
+    list.appendChild(li);
+  }
+  async function loadStatus() {
+    const key = $("adminKey").value.trim();
+    if (!key) { message("Please enter your organiser admin key.", true); return; }
+    if (SUPABASE_PUBLISHABLE_KEY === "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE") {
+      message("Setup required: add your Supabase publishable key to this file first.", true);
+      return;
+    }
+    const buttons = [$("loadBtn"), $("refreshBtn")];
+    buttons.forEach((button) => button.disabled = true);
+    message("Loading participation status…");
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "x-admin-key": key
+        },
+        body: JSON.stringify({ action: "status", game_id: GAME_ID })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || `Request failed (${response.status})`);
+      }
+      $("total").textContent = data.total ?? 0;
+      $("completedCount").textContent = data.completed_count ?? 0;
+      $("pendingCount").textContent = data.pending_count ?? 0;
+      const percent = data.total ? Math.round((data.completed_count / data.total) * 100) : 0;
+      $("percentage").textContent = `${percent}% completed`;
+      $("progress").style.width = `${percent}%`;
+      $("completedList").replaceChildren();
+      $("pendingList").replaceChildren();
+      (data.completed || []).forEach((person) => addListItem($("completedList"), person.name, person.revealed_at));
+      (data.pending || []).forEach((name) => addListItem($("pendingList"), name));
+      if (!data.completed?.length) addListItem($("completedList"), "No completed reveals yet", null);
+      if (!data.pending?.length) addListItem($("pendingList"), "No pending participants", null);
+      $("updatedAt").textContent = `Last refreshed: ${new Date().toLocaleString()}`;
+      $("report").classList.remove("hidden");
+      message("Participation status loaded successfully.");
+    } catch (error) {
+      message(error.message || "Unable to load status. Check your key and try again.", true);
+    } finally {
+      buttons.forEach((button) => button.disabled = false);
+    }
+  }
+  $("loadBtn").addEventListener("click", loadStatus);
+  $("refreshBtn").addEventListener("click", loadStatus);
+  $("adminKey").addEventListener("keydown", (event) => { if (event.key === "Enter") loadStatus(); });
+</script>
+</body>
+</html>
